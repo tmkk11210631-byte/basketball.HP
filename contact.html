@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ ｜ 一般社団法人 目標達成コーチ協会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+  <style>
+    /* ===========================
+       お問い合わせページ専用スタイル
+    =========================== */
+
+    /* ---- お問い合わせ方法の選択 ---- */
+    .contact-method-section {
+      background: var(--gray);
+      padding: 4rem 2rem;
+    }
+
+    .contact-method-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .method-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      border: 2px solid #eaecf0;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .method-card:hover,
+    .method-card.selected {
+      border-color: var(--orange);
+      box-shadow: 0 8px 28px rgba(232,92,0,0.15);
+      transform: translateY(-3px);
+    }
+
+    .method-icon {
+      font-size: 2.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .method-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .method-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ---- お問い合わせフォーム ---- */
+    .form-section {
+      padding: 5rem 2rem;
+      background: #fff;
+    }
+
+    .form-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* フォームグループ */
+    .form-group {
+      margin-bottom: 1.6rem;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    /* 必須バッジ */
+    .required {
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 900;
+      padding: 0.1rem 0.45rem;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+    }
+
+    /* 任意バッジ */
+    .optional {
+      background: #d0d4dc;
+      color: var(--muted);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 2px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid #d0d4dc;
+      border-radius: 4px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(232,92,0,0.15);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 160px;
+      line-height: 1.7;
+    }
+
+    /* 2カラム */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* プライバシーポリシー同意 */
+    .form-agree {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .form-agree input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      accent-color: var(--orange);
+      cursor: pointer;
+    }
+
+    .form-agree a {
+      color: var(--orange);
+      text-decoration: underline;
+    }
+
+    /* 送信ボタン */
+    .form-submit {
+      width: 100%;
+      padding: 1.1rem;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(232,92,0,0.35);
+    }
+
+    .form-submit:hover {
+      background: var(--orange2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,92,0,0.45);
+    }
+
+    /* 送信完了メッセージ（初期は非表示）*/
+    .form-success {
+      display: none;
+      background: #f0faf4;
+      border: 1.5px solid #2ecc71;
+      border-radius: 6px;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #1a7a3a;
+      font-weight: 700;
+      margin-top: 1rem;
+    }
+
+    /* ---- LINE誘導ブロック ---- */
+    .line-section {
+      background: var(--navy);
+      padding: 4rem 2rem;
+    }
+
+    .line-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .line-icon {
+      width: 80px;
+      height: 80px;
+      background: #06C755;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 6px rgba(6,199,85,0.2);
+    }
+
+    .line-content { flex: 1; }
+
+    .line-content h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .line-content p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #06C755;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(6,199,85,0.35);
+    }
+
+    .btn-line:hover {
+      background: #00b348;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(6,199,85,0.45);
+    }
+
+    /* ---- FAQ（アコーディオン）---- */
+    .faq-section {
+      padding: 5rem 2rem;
+      background: var(--gray);
+    }
+
+    .faq-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-list {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #eaecf0;
+    }
+
+    /* Q ボタン */
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.4rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Noto Sans JP', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .faq-q:hover { background: var(--gray); }
+
+    .faq-q-label {
+      width: 28px;
+      height: 28px;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .faq-q-text {
+      flex: 1;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .faq-toggle {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--orange);
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+
+    /* 開いた状態のアイコン回転 */
+    .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+    /* A テキスト（初期は非表示）*/
+    .faq-a {
+      display: none;
+      padding: 0 1.4rem 1.2rem 3.8rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.85;
+      border-top: 1px solid #f0f2f5;
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    /* ---- レスポンシブ ---- */
+    @media (max-width: 768px) {
+      .contact-method-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .line-inner { gap: 1.5rem; }
+      .line-icon { width: 60px; height: 60px; font-size: 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .faq-a { padding-left: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon">🏀</div>
+        <div class="logo-text">
+          <small>一般社団法人</small>
+          <strong>目標達成コーチ協会</strong>
+        </div>
+      </a>
+      <button class="nav-toggle" aria-label="メニューを開く" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="global-nav">
+        <ul class="nav-list">
+          <li><a href="about.html">協会紹介</a></li>
+          <li><a href="activity.html">活動・配信</a></li>
+          <li><a href="news.html">お知らせ</a></li>
+          <li><a href="contact.html" class="btn-nav-contact" style="background:var(--orange2)!important;">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== ページヒーロー ===== -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-tag">Contact</div>
+      <h1 class="page-hero-title">お問い合わせ</h1>
+    </div>
+  </section>
+
+  <!-- ===== お問い合わせ方法の選択 ===== -->
+  <section class="contact-method-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">How to Contact</span>
+        <h2 class="section-title">お問い合わせ方法を選んでください</h2>
+      </div>
+      <div class="contact-method-grid">
+        <div class="method-card selected" onclick="selectMethod('form', this)">
+          <div class="method-icon">✉️</div>
+          <div class="method-title">メールフォーム</div>
+          <p class="method-desc">フォームに必要事項を入力してお送りください。通常2〜3営業日以内にご返答いたします。</p>
+        </div>
+        <div class="method-card" onclick="selectMethod('line', this)">
+          <div class="method-icon">💬</div>
+          <div class="method-title">LINE で相談</div>
+          <p class="method-desc">LINE公式アカウントにてお気軽にご相談いただけます。お急ぎの方はLINEがおすすめです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== お問い合わせフォーム ===== -->
+  <section class="form-section" id="form-section">
+    <div class="form-wrap">
+      <div class="section-header" style="text-align:center;">
+        <span class="section-tag">Mail Form</span>
+        <h2 class="section-title" style="text-align:center;">メールフォーム</h2>
+      </div>
+      <br>
+
+      <form id="contact-form" onsubmit="submitForm(event)">
+
+        <!-- 氏名 -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">お名前（姓）<span class="required">必須</span></label>
+            <input type="text" class="form-input" placeholder="例：中川" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">お名前（名）<span class="required">必須</span></label>
+            <input type="text" class="form-input" placeholder="例：直之" required>
+          </div>
+        </div>
+
+        <!-- メールアドレス -->
+        <div class="form-group">
+          <label class="form-label">メールアドレス <span class="required">必須</span></label>
+          <input type="email" class="form-input" placeholder="例：info@example.com" required>
+        </div>
+
+        <!-- 電話番号 -->
+        <div class="form-group">
+          <label class="form-label">電話番号 <span class="optional">任意</span></label>
+          <input type="tel" class="form-input" placeholder="例：090-1234-5678">
+        </div>
+
+        <!-- お問い合わせ種別 -->
+        <div class="form-group">
+          <label class="form-label">お問い合わせ種別 <span class="required">必須</span></label>
+          <select class="form-select" required>
+            <option value="" disabled selected>選択してください</option>
+            <option>動画レッスンについて</option>
+            <option>オンライン塾について</option>
+            <option>イベント・合宿について</option>
+            <option>教材・商品について</option>
+            <option>メディア・取材について</option>
+            <option>その他</option>
+          </select>
+        </div>
+
+        <!-- メッセージ -->
+        <div class="form-group">
+          <label class="form-label">お問い合わせ内容 <span class="required">必須</span></label>
+          <textarea class="form-textarea" placeholder="ご質問・ご要望を入力してください" required></textarea>
+        </div>
+
+        <!-- プライバシーポリシー同意 -->
+        <label class="form-agree">
+          <input type="checkbox" required>
+          <span>
+            <a href="#">プライバシーポリシー</a>に同意の上、送信してください。
+            個人情報はお問い合わせへの回答以外の目的には使用しません。
+          </span>
+        </label>
+
+        <!-- 送信ボタン -->
+        <button type="submit" class="form-submit">送信する</button>
+
+        <!-- 送信完了メッセージ -->
+        <div class="form-success" id="form-success">
+          ✅ お問い合わせを受け付けました。<br>
+          2〜3営業日以内にご返答いたします。
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== LINE誘導 ===== -->
+  <section class="line-section">
+    <div class="line-inner">
+      <div class="line-icon">💬</div>
+      <div class="line-content">
+        <h3>LINE でお気軽にご相談ください</h3>
+        <p>
+          公式LINEアカウントを友だち追加すると、サービス内容・料金・
+          申し込み方法などについてチャットでご相談いただけます。
+          お急ぎの方、気軽に質問したい方はLINEがおすすめです。
+        </p>
+        <a href="#" class="btn-line">✉ LINE 公式アカウントを追加</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq-section">
+    <div class="faq-wrap">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">よくある質問</h2>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-label">Q</span>
+            <span class="faq-q-text">オンライン塾はどのように受講できますか？</span>
+            <span class="faq-toggle">＋</span>
+          </button>
+          <div class="faq-a">
+            Zoomを使ったオンラインライブ指導と、収録済み動画の視聴コースをご用意しています。
+            お申し込み後に詳細なご案内をお送りします。まずはお問い合わせください。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-label">Q</span>
+            <span class="faq-q-text">対象年齢・レベルはありますか？</span>
+            <span class="faq-toggle">＋</span>
+          </button>
+          <div class="faq-a">
+            小学生から社会人まで幅広く対応しています。初心者から経験者まで、
+            レベルに合わせたプログラムをご用意しています。保護者の方の参加も歓迎です。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-label">Q</span>
+            <span class="faq-q-text">料金はどのくらいですか？</span>
+            <span class="faq-toggle">＋</span>
+          </button>
+          <div class="faq-a">
+            コース・プランによって異なります。詳細はお問い合わせまたはLINEにてご確認ください。
+            体験・見学も受け付けています。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-label">Q</span>
+            <span class="faq-q-text">YouTube動画は無料で見られますか？</span>
+            <span class="faq-toggle">＋</span>
+          </button>
+          <div class="faq-a">
+            はい。YouTubeチャンネルにて基礎レッスン動画を無料で公開しています。
+            より詳しい内容や個別指導はオンライン塾コースをご利用ください。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-label">Q</span>
+            <span class="faq-q-text">イベント・合宿の開催情報はどこで確認できますか？</span>
+            <span class="faq-toggle">＋</span>
+          </button>
+          <div class="faq-a">
+            当サイトの「お知らせ」ページ、またはLINE公式アカウント・各SNSにて随時お知らせします。
+            最新情報はLINEのご登録が最も早く届きます。
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== フッター ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <small>一般社団法人</small>
+        <strong>目標達成コーチ協会</strong>
+        <p>株式会社 考えるバスケットの会</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="about.html">協会紹介</a></li>
+        <li><a href="activity.html">活動・配信</a></li>
+        <li><a href="news.html">お知らせ</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© 2026 一般社団法人 目標達成コーチ協会 ／ 株式会社 考えるバスケットの会</p>
+  </footer>
+
+  <script>
+    /* ハンバーガーメニュー開閉 */
+    function toggleNav() {
+      document.getElementById('global-nav').classList.toggle('open');
+      document.querySelector('.nav-toggle').classList.toggle('active');
+    }
+
+    /* お問い合わせ方法の選択 */
+    function selectMethod(type, el) {
+      document.querySelectorAll('.method-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+
+      /* フォームセクションまでスクロール */
+      document.getElementById('form-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* フォーム送信（フロントのみのデモ）*/
+    function submitForm(e) {
+      e.preventDefault();
+      document.getElementById('form-success').style.display = 'block';
+      document.getElementById('contact-form').reset();
+      /* 完了メッセージまでスクロール */
+      document.getElementById('form-success').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* FAQアコーディオン開閉 */
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

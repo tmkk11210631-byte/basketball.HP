@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>活動・配信 ｜ 一般社団法人 目標達成コーチ協会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+  <style>
+    /* ===========================
+       活動・配信ページ専用スタイル
+    =========================== */
+
+    /* ---- コンテンツ一覧 ---- */
+    .content-section {
+      padding: 5rem 2rem;
+      background: #fff;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    /* コンテンツカード */
+    .content-card {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: all 0.25s;
+      background: #fff;
+      border: 1px solid #eaecf0;
+    }
+
+    .content-card::before {
+      content: '';
+      display: block;
+      height: 4px;
+      background: linear-gradient(to right, var(--orange), var(--orange2));
+    }
+
+    .content-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,26,64,0.12);
+      border-color: var(--orange);
+    }
+
+    .content-thumb {
+      height: 180px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+
+    /* 動画アイコン */
+    .content-thumb .play-icon {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      background: rgba(232,92,0,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      bottom: 0.8rem;
+      right: 0.8rem;
+    }
+
+    .content-body { padding: 1.5rem; }
+
+    .content-tag {
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .content-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+      line-height: 1.4;
+    }
+
+    .content-text {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .content-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid #eaecf0;
+      padding-top: 0.8rem;
+    }
+
+    .content-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+    /* ---- オンライン塾セクション ---- */
+    .school-section {
+      padding: 5rem 2rem;
+      background: var(--gray);
+    }
+
+    .school-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .school-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .school-visual {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      border-radius: 8px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .school-visual::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--orange), var(--orange2));
+    }
+
+    .school-content h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      line-height: 1.35;
+    }
+
+    .school-content p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    /* プランカード */
+    .plans {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .plan-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #fff;
+      border-radius: 6px;
+      padding: 0.9rem 1.2rem;
+      border-left: 3px solid var(--orange);
+    }
+
+    .plan-icon { font-size: 1.3rem; }
+
+    .plan-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .plan-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ---- YouTube配信セクション ---- */
+    .youtube-section {
+      padding: 5rem 2rem;
+      background: var(--charcoal);
+    }
+
+    .youtube-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .youtube-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .youtube-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.25s;
+    }
+
+    .youtube-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: var(--orange);
+      transform: translateY(-3px);
+    }
+
+    .youtube-thumb {
+      height: 150px;
+      background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      position: relative;
+    }
+
+    .youtube-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.3);
+      font-size: 3rem;
+    }
+
+    .youtube-body { padding: 1rem; }
+
+    .youtube-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.4rem;
+      line-height: 1.4;
+    }
+
+    .youtube-meta {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .youtube-cta {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    /* ---- レスポンシブ ---- */
+    @media (max-width: 768px) {
+      .school-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .school-visual { height: 220px; font-size: 4rem; }
+    }
+
+    @media (max-width: 480px) {
+      .content-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon">🏀</div>
+        <div class="logo-text">
+          <small>一般社団法人</small>
+          <strong>目標達成コーチ協会</strong>
+        </div>
+      </a>
+      <button class="nav-toggle" aria-label="メニューを開く" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="global-nav">
+        <ul class="nav-list">
+          <li><a href="about.html">協会紹介</a></li>
+          <li><a href="activity.html" style="color:var(--orange2); border-bottom-color:var(--orange2);">活動・配信</a></li>
+          <li><a href="news.html">お知らせ</a></li>
+          <li><a href="contact.html" class="btn-nav-contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== ページヒーロー ===== -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-tag">Activity &amp; Content</div>
+      <h1 class="page-hero-title">活動・配信コンテンツ</h1>
+    </div>
+  </section>
+
+  <!-- ===== 動画コンテンツ一覧 ===== -->
+  <section class="content-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">Video Lesson</span>
+        <h2 class="section-title">動画レッスン</h2>
+      </div>
+      <div class="content-grid">
+        <div class="content-card">
+          <div class="content-thumb">
+            🏀
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="content-body">
+            <div class="content-tag">シュート</div>
+            <div class="content-title">フォームから学ぶ！正確なシュートの打ち方</div>
+            <p class="content-text">基礎フォームの確認から実戦的なシュートパターンまで、段階的に解説します。</p>
+            <div class="content-meta">
+              <span>🎯 初級〜中級</span>
+              <span>⏱ 約20分</span>
+            </div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb">
+            ⚡
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="content-body">
+            <div class="content-tag">ドリブル</div>
+            <div class="content-title">相手を抜く！ドリブルスキル強化講座</div>
+            <p class="content-text">1on1で使えるドリブルムーブを厳選して解説。試合で即使える実践的な内容です。</p>
+            <div class="content-meta">
+              <span>🎯 中級〜上級</span>
+              <span>⏱ 約25分</span>
+            </div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb">
+            🛡️
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="content-body">
+            <div class="content-tag">ディフェンス</div>
+            <div class="content-title">勝てるチームの守り方！ディフェンス理論</div>
+            <p class="content-text">個人ディフェンスからチームディフェンスまで、「考えるバスケット」の守備論を解説。</p>
+            <div class="content-meta">
+              <span>🎯 全レベル</span>
+              <span>⏱ 約30分</span>
+            </div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb">
+            🧠
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="content-body">
+            <div class="content-tag">戦術・思考</div>
+            <div class="content-title">考えるバスケット入門 〜判断力を磨く〜</div>
+            <p class="content-text">日本一コーチが語る「自分で考える選手」になるための思考法・判断力の鍛え方。</p>
+            <div class="content-meta">
+              <span>🎯 全レベル</span>
+              <span>⏱ 約35分</span>
+            </div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb">
+            🤝
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="content-body">
+            <div class="content-tag">チームワーク</div>
+            <div class="content-title">チームを強くするコミュニケーション術</div>
+            <p class="content-text">コート上でのコミュニケーションがチーム力を左右する。具体的な声かけ・連携を解説。</p>
+            <div class="content-meta">
+              <span>🎯 指導者・選手</span>
+              <span>⏱ 約22分</span>
+            </div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb">
+            🏆
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="content-body">
+            <div class="content-tag">メンタル</div>
+            <div class="content-title">日本一チームのメンタルマネジメント</div>
+            <p class="content-text">10度の日本一を支えたメンタル管理法。プレッシャーの克服・目標達成の考え方。</p>
+            <div class="content-meta">
+              <span>🎯 全レベル</span>
+              <span>⏱ 約28分</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== オンライン塾 ===== -->
+  <section class="school-section">
+    <div class="school-inner">
+      <div class="section-header">
+        <span class="section-tag">Online School</span>
+        <h2 class="section-title">考えるバスケット塾</h2>
+      </div>
+      <div class="school-grid">
+        <div class="school-visual">📖</div>
+        <div class="school-content">
+          <h3>日本一コーチが<br>直接オンライン指導</h3>
+          <p>
+            10度の日本一を達成した中川コーチが直接指導するオンライン塾です。
+            選手本人だけでなく、保護者の方も一緒に参加して学べるプログラムをご用意しています。
+            「なぜそうするのか」を理解することで、試合での判断力が大きく変わります。
+          </p>
+          <div class="plans">
+            <div class="plan-item">
+              <div class="plan-icon">🎥</div>
+              <div>
+                <div class="plan-label">動画視聴コース</div>
+                <div class="plan-desc">収録済み動画をいつでも視聴。自分のペースで学べます。</div>
+              </div>
+            </div>
+            <div class="plan-item">
+              <div class="plan-icon">💬</div>
+              <div>
+                <div class="plan-label">ライブ指導コース</div>
+                <div class="plan-desc">Zoomによるリアルタイム指導。質問もその場でできます。</div>
+              </div>
+            </div>
+            <div class="plan-item">
+              <div class="plan-icon">👨‍👩‍👧</div>
+              <div>
+                <div class="plan-label">保護者同席コース</div>
+                <div class="plan-desc">保護者の方と一緒に参加。家庭でのサポートにも役立ちます。</div>
+              </div>
+            </div>
+          </div>
+          <a href="contact.html" class="btn-orange">詳細・お申し込みはこちら</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== YouTube配信 ===== -->
+  <section class="youtube-section">
+    <div class="youtube-inner">
+      <div class="section-header">
+        <span class="section-tag">YouTube</span>
+        <h2 class="section-title" style="color:#fff;">YouTube 無料配信</h2>
+      </div>
+      <div class="youtube-grid">
+        <div class="youtube-card">
+          <div class="youtube-thumb">
+            🏀
+            <div class="youtube-play">▶</div>
+          </div>
+          <div class="youtube-body">
+            <div class="youtube-title">【無料】5分でわかる！シュートフォーム基礎</div>
+            <div class="youtube-meta">再生数 ○○○回</div>
+          </div>
+        </div>
+        <div class="youtube-card">
+          <div class="youtube-thumb">
+            ⚡
+            <div class="youtube-play">▶</div>
+          </div>
+          <div class="youtube-body">
+            <div class="youtube-title">【無料】日本一コーチが語る！強いチームの作り方</div>
+            <div class="youtube-meta">再生数 ○○○回</div>
+          </div>
+        </div>
+        <div class="youtube-card">
+          <div class="youtube-thumb">
+            🧠
+            <div class="youtube-play">▶</div>
+          </div>
+          <div class="youtube-body">
+            <div class="youtube-title">【無料】考えるバスケットとは？入門編</div>
+            <div class="youtube-meta">再生数 ○○○回</div>
+          </div>
+        </div>
+      </div>
+      <div class="youtube-cta">
+        <a href="#" class="btn-orange">YouTube チャンネルを見る ▶</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== フッター ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <small>一般社団法人</small>
+        <strong>目標達成コーチ協会</strong>
+        <p>株式会社 考えるバスケットの会</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="about.html">協会紹介</a></li>
+        <li><a href="activity.html">活動・配信</a></li>
+        <li><a href="news.html">お知らせ</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© 2026 一般社団法人 目標達成コーチ協会 ／ 株式会社 考えるバスケットの会</p>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('global-nav').classList.toggle('open');
+      document.querySelector('.nav-toggle').classList.toggle('active');
+    }
+  </script>
+
+</body>
+</html>
