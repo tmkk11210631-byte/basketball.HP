@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>料金プラン ｜ 一般社団法人 目標達成コーチ協会【東京・全国オンライン対応】</title>
+  <meta name="description" content="目標達成コーチ協会の料金プラン一覧。オンラインバスケ塾・教材販売・動画配信の各プランをご確認いただけます。月額3,980円〜。無料体験レッスン実施中。">
+  <meta name="keywords" content="バスケットボール,オンライン塾,料金,費用,東京,コーチング">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+  <style>
+    /* ===========================
+       料金ページ専用スタイル
+    =========================== */
+
+    /* ---- 料金カード ---- */
+    .price-section {
+      padding: 5rem 2rem;
+      background: var(--gray);
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+
+    .price-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 2rem;
+      border: 2px solid #eaecf0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: all 0.25s;
+      position: relative;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,26,64,0.12);
+    }
+
+    /* おすすめプラン */
+    .price-card.featured {
+      border-color: var(--orange);
+      box-shadow: 0 8px 36px rgba(232,92,0,0.18);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.7rem; font-weight: 900;
+      padding: 0.3rem 1rem;
+      border-radius: 99px;
+      white-space: nowrap;
+      letter-spacing: 0.08em;
+    }
+
+    .price-plan-name {
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .price-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .price-card.featured .price-num { color: var(--orange); }
+
+    .price-unit { font-size: 0.82rem; color: var(--muted); }
+    .price-tax  { font-size: 0.72rem; color: var(--muted); }
+
+    .price-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid #eaecf0;
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .price-features li {
+      font-size: 0.86rem; color: var(--charcoal);
+      display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+
+    .price-features li::before {
+      content: '✓';
+      color: var(--orange);
+      font-weight: 900; flex-shrink: 0;
+    }
+
+    .price-features li.disabled {
+      color: #bbb;
+    }
+
+    .price-features li.disabled::before { content: '✕'; color: #ddd; }
+
+    .price-card .btn-orange {
+      display: block;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .price-card .btn-outline-dark {
+      display: block;
+      text-align: center;
+      font-size: 0.9rem;
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      font-weight: 900;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+    }
+
+    .price-card .btn-outline-dark:hover {
+      background: var(--navy);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ---- 買い切り教材 ---- */
+    .material-section {
+      padding: 5rem 2rem;
+      background: #fff;
+    }
+
+    .material-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .material-card {
+      border: 1.5px solid #eaecf0;
+      border-radius: 6px;
+      padding: 1.5rem;
+      display: flex; align-items: center; gap: 1.2rem;
+      transition: all 0.2s;
+    }
+
+    .material-card:hover {
+      border-color: var(--orange);
+      box-shadow: 0 4px 16px rgba(232,92,0,0.1);
+    }
+
+    .material-icon {
+      width: 52px; height: 52px;
+      background: var(--gray);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+
+    .material-name {
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 0.2rem;
+    }
+
+    .material-price {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--orange);
+    }
+
+    .material-price small { font-family: 'Noto Sans JP', sans-serif; font-size: 0.7rem; color: var(--muted); }
+
+    /* ---- 比較表 ---- */
+    .compare-section {
+      padding: 5rem 2rem;
+      background: var(--gray);
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      margin-top: 2.5rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 0.9rem 1.1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #eaecf0;
+    }
+
+    .compare-table th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .compare-table th.featured-col {
+      background: var(--orange);
+    }
+
+    .compare-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: var(--navy);
+      background: #fafafa;
+    }
+
+    .compare-table td.featured-col {
+      background: #fff8f5;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .check { color: var(--orange); font-weight: 900; font-size: 1rem; }
+    .cross { color: #ddd; font-size: 0.9rem; }
+
+    /* ---- 注意事項 ---- */
+    .notes-section {
+      padding: 3rem 2rem;
+      background: #fff;
+    }
+
+    .notes-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--gray);
+      border-radius: 6px;
+      padding: 1.5rem;
+      border-left: 4px solid var(--orange);
+    }
+
+    .notes-box h3 {
+      font-size: 0.85rem; font-weight: 900;
+      color: var(--navy); margin-bottom: 0.75rem;
+    }
+
+    .notes-box ul {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+
+    .notes-box li {
+      font-size: 0.82rem; color: var(--muted);
+      display: flex; align-items: flex-start; gap: 0.4rem;
+    }
+
+    .notes-box li::before { content: '※'; color: var(--orange); flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon">🏀</div>
+        <div class="logo-text">
+          <small>一般社団法人</small>
+          <strong>目標達成コーチ協会</strong>
+        </div>
+      </a>
+      <button class="nav-toggle" aria-label="メニューを開く" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="global-nav">
+        <ul class="nav-list">
+          <li><a href="service.html">サービス</a></li>
+          <li><a href="price.html" style="color:#fff;border-bottom-color:var(--orange);">料金プラン</a></li>
+          <li><a href="about.html">会社概要</a></li>
+          <li><a href="contact.html" class="btn-nav-contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== ページヒーロー ===== -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-tag">Pricing</div>
+      <h1 class="page-hero-title">料金プラン</h1>
+      <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-top:0.6rem;">
+        すべてのプランに無料体験あり。まずはお気軽にお試しください。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== オンライン塾プラン ===== -->
+  <section class="price-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">Online School</span>
+        <h2 class="section-title">オンラインバスケ塾</h2>
+      </div>
+      <div class="price-grid">
+
+        <!-- ライトプラン -->
+        <div class="price-card">
+          <div class="price-plan-name">Light</div>
+          <div class="price-amount">
+            <span class="price-num">3,980</span>
+            <span class="price-unit">円<small>/月</small></span>
+          </div>
+          <span class="price-tax">（税込 4,378円）</span>
+          <p class="price-desc">動画配信が見放題。自分のペースで学びたい方に。</p>
+          <ul class="price-features">
+            <li>動画コンテンツ見放題</li>
+            <li>月1回グループQ&amp;A参加</li>
+            <li class="disabled">個別レッスンなし</li>
+            <li class="disabled">フォームチェックなし</li>
+          </ul>
+          <a href="contact.html" class="btn-outline-dark">無料体験を申し込む</a>
+        </div>
+
+        <!-- スタンダードプラン（おすすめ） -->
+        <div class="price-card featured">
+          <span class="price-badge">🏆 いちばん人気</span>
+          <div class="price-plan-name">Standard</div>
+          <div class="price-amount">
+            <span class="price-num">9,800</span>
+            <span class="price-unit">円<small>/月</small></span>
+          </div>
+          <span class="price-tax">（税込 10,780円）</span>
+          <p class="price-desc">グループレッスン＋動画見放題。バランスよく上達したい方に。</p>
+          <ul class="price-features">
+            <li>動画コンテンツ見放題</li>
+            <li>月4回グループレッスン（Zoom）</li>
+            <li>月1回フォームチェック</li>
+            <li class="disabled">個別レッスンなし</li>
+          </ul>
+          <a href="contact.html" class="btn-orange">無料体験を申し込む</a>
+        </div>
+
+        <!-- プレミアムプラン -->
+        <div class="price-card">
+          <div class="price-plan-name">Premium</div>
+          <div class="price-amount">
+            <span class="price-num">19,800</span>
+            <span class="price-unit">円<small>/月</small></span>
+          </div>
+          <span class="price-tax">（税込 21,780円）</span>
+          <p class="price-desc">個別レッスン付きの最上位プラン。最速で上達したい方に。</p>
+          <ul class="price-features">
+            <li>動画コンテンツ見放題</li>
+            <li>月4回グループレッスン（Zoom）</li>
+            <li>月2回マンツーマン個別レッスン</li>
+            <li>フォームチェック無制限</li>
+          </ul>
+          <a href="contact.html" class="btn-outline-dark">無料体験を申し込む</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 買い切り教材 ===== -->
+  <section class="material-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">Materials</span>
+        <h2 class="section-title">買い切り教材</h2>
+      </div>
+      <div class="material-grid">
+        <div class="material-card">
+          <div class="material-icon">🎥</div>
+          <div>
+            <div class="material-name">コーチング動画（入門編）</div>
+            <div class="material-price">¥3,300 <small>（税込）</small></div>
+          </div>
+        </div>
+        <div class="material-card">
+          <div class="material-icon">🎥</div>
+          <div>
+            <div class="material-name">コーチング動画（中・上級編）</div>
+            <div class="material-price">¥5,500 <small>（税込）</small></div>
+          </div>
+        </div>
+        <div class="material-card">
+          <div class="material-icon">📄</div>
+          <div>
+            <div class="material-name">戦術解説テキスト（PDF）</div>
+            <div class="material-price">¥2,200 <small>（税込）</small></div>
+          </div>
+        </div>
+        <div class="material-card">
+          <div class="material-icon">🏋️</div>
+          <div>
+            <div class="material-name">ドリル練習動画集（全3巻）</div>
+            <div class="material-price">¥9,900 <small>（税込）</small></div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:1rem;text-align:center;">
+        ★ セット購入で最大20%OFF。詳細はお問い合わせください。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== プラン比較表 ===== -->
+  <section class="compare-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">Compare</span>
+        <h2 class="section-title">プラン比較表</h2>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;">機能・サービス</th>
+              <th>ライト</th>
+              <th class="featured-col">スタンダード</th>
+              <th>プレミアム</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>動画コンテンツ見放題</td>
+              <td><span class="check">✓</span></td>
+              <td class="featured-col"><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>グループQ&amp;A（月1回）</td>
+              <td><span class="check">✓</span></td>
+              <td class="featured-col"><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>グループレッスン（月4回）</td>
+              <td><span class="cross">✕</span></td>
+              <td class="featured-col"><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>フォームチェック</td>
+              <td><span class="cross">✕</span></td>
+              <td class="featured-col">月1回</td>
+              <td>無制限</td>
+            </tr>
+            <tr>
+              <td>マンツーマン個別レッスン</td>
+              <td><span class="cross">✕</span></td>
+              <td class="featured-col"><span class="cross">✕</span></td>
+              <td>月2回</td>
+            </tr>
+            <tr style="font-weight:700;">
+              <td>月額（税込）</td>
+              <td>¥4,378</td>
+              <td class="featured-col">¥10,780</td>
+              <td>¥21,780</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 注意事項 ===== -->
+  <section class="notes-section">
+    <div class="notes-box">
+      <h3>ご注意・補足事項</h3>
+      <ul>
+        <li>表示価格は予告なく変更となる場合があります。</li>
+        <li>月額プランは月末までにご連絡いただければ翌月より解約となります。</li>
+        <li>お支払いはクレジットカード・銀行振込に対応しています。</li>
+        <li>無料体験レッスンは1回限りです（お一人様につき）。</li>
+        <li>教材はご購入後のキャンセル・返金はお受けできません。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section style="background:linear-gradient(135deg,var(--orange),#c94500);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;right:-2rem;bottom:-2rem;font-size:14rem;opacity:.06;line-height:1;">🏀</div>
+    <h2 style="font-size:clamp(1.3rem,3vw,1.9rem);font-weight:900;color:#fff;margin-bottom:0.75rem;position:relative;">
+      まずは無料体験レッスンから
+    </h2>
+    <p style="color:rgba(255,255,255,0.85);font-size:0.92rem;margin-bottom:2rem;position:relative;">
+      料金・プランについてわからないことはお気軽にご相談ください。
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;">
+      <a href="contact.html" style="background:#fff;color:var(--orange);font-weight:900;padding:0.9rem 2.2rem;border-radius:3px;text-decoration:none;font-size:0.9rem;transition:all .2s;display:inline-block;">
+        お問い合わせ・無料体験
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== フッター ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <small>一般社団法人</small>
+        <strong>目標達成コーチ協会</strong>
+        <p>株式会社 考えるバスケットの会</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="service.html">サービス</a></li>
+        <li><a href="price.html">料金プラン</a></li>
+        <li><a href="about.html">会社概要</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© 2026 一般社団法人 目標達成コーチ協会 ／ 株式会社 考えるバスケットの会</p>
+  </footer>
+
+  <!-- ===== チャットボット ===== -->
+  <button class="chatbot-launcher" aria-label="チャットサポートを開く">
+    💬
+    <span class="badge">1</span>
+  </button>
+  <div class="chatbot-window">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar">🏀</div>
+      <div>
+        <div class="chatbot-info-name">サポートBot</div>
+        <div class="chatbot-info-status">オンライン</div>
+      </div>
+      <button class="chatbot-close" aria-label="閉じる">✕</button>
+    </div>
+    <div class="chatbot-messages"></div>
+    <div class="chatbot-quick"></div>
+    <div class="chatbot-input-row">
+      <input class="chatbot-input" type="text" placeholder="ご質問はこちらへ...">
+      <button class="chatbot-send" aria-label="送信">➤</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('global-nav').classList.toggle('open');
+      document.querySelector('.nav-toggle').classList.toggle('active');
+    }
+  </script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

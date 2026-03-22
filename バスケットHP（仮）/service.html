@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO：地域名・法人名を実際の情報に置き換えてください -->
+  <title>サービス・教材 ｜ 一般社団法人 目標達成コーチ協会【東京・全国オンライン対応】</title>
+  <meta name="description" content="目標達成コーチ協会のサービス一覧。オンラインバスケ塾・教材販売・動画配信サービスを提供。東京発・全国どこからでも受講可能。初心者〜経験者まで対応。">
+  <meta name="keywords" content="バスケットボール,オンライン塾,教材,コーチング,東京,バスケ上達,動画配信">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+  <style>
+    /* ===========================
+       サービスページ専用スタイル
+    =========================== */
+
+    /* ---- サービスカード ---- */
+    .service-section {
+      padding: 5rem 2rem;
+      background: #fff;
+    }
+
+    .service-section:nth-child(even) {
+      background: var(--gray);
+    }
+
+    /* 大型サービスブロック（交互レイアウト）*/
+    .service-block {
+      display: flex;
+      align-items: center;
+      gap: 3.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .service-block.reverse { flex-direction: row-reverse; }
+
+    .service-visual {
+      flex: 0 0 320px;
+      height: 280px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      box-shadow: 0 12px 40px rgba(0,26,64,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 右上のオレンジ装飾 */
+    .service-visual::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: var(--orange);
+      clip-path: polygon(100% 0, 100% 100%, 0 0);
+    }
+
+    .service-content { flex: 1; min-width: 240px; }
+
+    .service-number {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: rgba(232,92,0,0.12);
+      line-height: 1;
+      margin-bottom: -0.5rem;
+    }
+
+    .service-tag {
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .service-title {
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    /* チェックリスト */
+    .service-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .service-list li {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.88rem; color: var(--charcoal);
+    }
+
+    .service-list li::before {
+      content: '✓';
+      color: var(--orange);
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    /* ---- コース詳細カード ---- */
+    .course-section {
+      padding: 5rem 2rem;
+      background: var(--gray);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .course-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: all 0.25s;
+      border-top: 4px solid var(--orange);
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,26,64,0.14);
+    }
+
+    .course-card-img {
+      height: 120px;
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem;
+    }
+
+    .course-card-body { padding: 1.4rem; }
+
+    .course-level {
+      font-size: 0.62rem;
+      font-weight: 900;
+      background: var(--orange);
+      color: #fff;
+      padding: 0.15rem 0.6rem;
+      border-radius: 2px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .course-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .course-meta {
+      font-size: 0.78rem;
+      color: var(--charcoal);
+      display: flex; flex-direction: column; gap: 0.3rem;
+    }
+
+    .course-meta span {
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+
+    .course-meta span::before { content: '▸'; color: var(--orange); }
+
+    /* ---- フロー（申し込み流れ）---- */
+    .flow-section {
+      padding: 5rem 2rem;
+      background: var(--navy);
+    }
+
+    .flow-section .section-title { color: #fff; }
+    .flow-section .section-title::after { background: var(--orange); }
+
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 640px;
+      margin: 3rem auto 0;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    /* ステップ間の縦線 */
+    .flow-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 22px; top: 48px;
+      width: 2px;
+      height: calc(100% - 16px);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .flow-num {
+      width: 46px; height: 46px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .flow-content {
+      padding: 0.6rem 0 2.5rem;
+    }
+
+    .flow-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .flow-desc {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+    }
+
+    /* ---- レスポンシブ ---- */
+    @media (max-width: 768px) {
+      .service-block { flex-direction: column !important; }
+      .service-visual { flex: none; width: 100%; height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon">🏀</div>
+        <div class="logo-text">
+          <small>一般社団法人</small>
+          <strong>目標達成コーチ協会</strong>
+        </div>
+      </a>
+      <button class="nav-toggle" aria-label="メニューを開く" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="global-nav">
+        <ul class="nav-list">
+          <li><a href="service.html" style="color:#fff;border-bottom-color:var(--orange);">サービス</a></li>
+          <li><a href="price.html">料金プラン</a></li>
+          <li><a href="about.html">会社概要</a></li>
+          <li><a href="contact.html" class="btn-nav-contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== ページヒーロー ===== -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-tag">Services</div>
+      <h1 class="page-hero-title">サービス・教材</h1>
+      <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-top:0.6rem;">
+        バスケットボール上達のためのすべてのサービスをご紹介します
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== サービス1：オンライン塾 ===== -->
+  <section class="service-section">
+    <div class="service-block">
+      <div class="service-visual">🖥️</div>
+      <div class="service-content">
+        <div class="service-number">01</div>
+        <span class="service-tag">Online School</span>
+        <h2 class="service-title">考えるバスケット<br>オンライン塾</h2>
+        <p class="service-desc">
+          プロコーチが直接指導する個別・グループレッスン。
+          Zoomを使ったライブ授業で、どこからでも本格的なコーチングを受けられます。
+          技術だけでなく「考えるバスケット」を通じて思考力・目標達成力も育てます。
+        </p>
+        <ul class="service-list">
+          <li>マンツーマン個別指導（週1回〜）</li>
+          <li>グループセッション（4〜8名）</li>
+          <li>試合・練習動画のフォームチェック</li>
+          <li>保護者向け指導レポートつき</li>
+          <li>全国どこからでも参加OK（Zoom）</li>
+        </ul>
+        <a href="contact.html" class="btn-orange">無料体験を申し込む</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== サービス2：教材販売 ===== -->
+  <section class="service-section">
+    <div class="service-block reverse">
+      <div class="service-visual">📦</div>
+      <div class="service-content">
+        <div class="service-number">02</div>
+        <span class="service-tag">Teaching Materials</span>
+        <h2 class="service-title">バスケ教材<br>コンテンツ販売</h2>
+        <p class="service-desc">
+          プロコーチが監修した本格教材を買い切りでご購入いただけます。
+          動画・テキスト・ドリル集など、自分のペースで何度でも学習できるコンテンツです。
+        </p>
+        <ul class="service-list">
+          <li>コーチング動画（初心者〜上級者向け）</li>
+          <li>戦術解説テキスト（PDF形式）</li>
+          <li>ドリル練習動画集（ポジション別）</li>
+          <li>保護者向けサポートガイド</li>
+          <li>購入後の追加費用なし（買い切り）</li>
+        </ul>
+        <a href="contact.html" class="btn-orange">教材について問い合わせる</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== サービス3：動画配信 ===== -->
+  <section class="service-section">
+    <div class="service-block">
+      <div class="service-visual">▶️</div>
+      <div class="service-content">
+        <div class="service-number">03</div>
+        <span class="service-tag">Video Streaming</span>
+        <h2 class="service-title">バスケ動画<br>配信サービス</h2>
+        <p class="service-desc">
+          月額定額で100本以上の動画コンテンツが見放題。
+          レベル別・ポジション別で検索でき、毎月新作コンテンツを追加予定。
+          スキマ時間に気軽に学べます。
+        </p>
+        <ul class="service-list">
+          <li>100本以上の動画ライブラリ（随時追加）</li>
+          <li>レベル別・ポジション別で検索可能</li>
+          <li>スマホ・タブレット・PCすべて対応</li>
+          <li>毎月新作コンテンツ追加予定</li>
+          <li>いつでも解約可能（月額定額）</li>
+        </ul>
+        <a href="price.html" class="btn-orange">料金を確認する</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== コース一覧 ===== -->
+  <section class="course-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">Courses</span>
+        <h2 class="section-title">コース一覧</h2>
+      </div>
+      <div class="course-grid">
+        <div class="course-card">
+          <div class="course-card-img">🌱</div>
+          <div class="course-card-body">
+            <span class="course-level">Beginner</span>
+            <div class="course-name">バスケ入門コース</div>
+            <p class="course-text">バスケが初めての方向け。基礎的なドリブル・シュート・パスから丁寧に指導します。</p>
+            <div class="course-meta">
+              <span>対象：小学生〜大人（初心者）</span>
+              <span>形式：個別 or グループ</span>
+              <span>頻度：週1回〜</span>
+            </div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-card-img">🏃</div>
+          <div class="course-card-body">
+            <span class="course-level">Intermediate</span>
+            <div class="course-name">スキルアップコース</div>
+            <p class="course-text">経験者向け。実践的なプレーの質を高め、試合で使えるスキルを習得します。</p>
+            <div class="course-meta">
+              <span>対象：経験者（中級者）</span>
+              <span>形式：個別 or グループ</span>
+              <span>頻度：週1〜2回</span>
+            </div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-card-img">🎯</div>
+          <div class="course-card-body">
+            <span class="course-level">Advanced</span>
+            <div class="course-name">戦術・思考力強化コース</div>
+            <p class="course-text">「考えるバスケット」メソッドで戦術理解・コート上の判断力を徹底強化します。</p>
+            <div class="course-meta">
+              <span>対象：中・上級者</span>
+              <span>形式：個別指導</span>
+              <span>頻度：週2回〜</span>
+            </div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-card-img">👨‍👩‍👧</div>
+          <div class="course-card-body">
+            <span class="course-level">Parent &amp; Child</span>
+            <div class="course-name">親子・保護者コース</div>
+            <p class="course-text">保護者の方が一緒に学べるプログラム。自宅での練習サポート方法もお伝えします。</p>
+            <div class="course-meta">
+              <span>対象：小学生＋保護者</span>
+              <span>形式：グループ</span>
+              <span>頻度：月2〜4回</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 申し込みの流れ ===== -->
+  <section class="flow-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">How to Start</span>
+        <h2 class="section-title">申し込みの流れ</h2>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-content">
+            <div class="flow-title">お問い合わせ・無料相談</div>
+            <p class="flow-desc">フォームまたはLINEからお気軽にご連絡ください。サービス内容・料金についてご説明します。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-content">
+            <div class="flow-title">無料体験レッスン</div>
+            <p class="flow-desc">実際のレッスンを体験いただけます。お子様のレベルや目標をヒアリングし、最適なコースをご提案します。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-content">
+            <div class="flow-title">コース・プラン選択</div>
+            <p class="flow-desc">体験後にご都合やご予算に合ったプランをお選びいただきます。料金は<a href="price.html" style="color:var(--orange2);">料金ページ</a>でご確認ください。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div class="flow-content">
+            <div class="flow-title">レッスン開始！</div>
+            <p class="flow-desc">お申し込み・お支払い後すぐにレッスンを開始できます。スマホ・PCがあればOKです。</p>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:3rem;">
+        <a href="contact.html" class="btn-orange">無料体験を申し込む</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== フッター ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <small>一般社団法人</small>
+        <strong>目標達成コーチ協会</strong>
+        <p>株式会社 考えるバスケットの会</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="service.html">サービス</a></li>
+        <li><a href="price.html">料金プラン</a></li>
+        <li><a href="about.html">会社概要</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© 2026 一般社団法人 目標達成コーチ協会 ／ 株式会社 考えるバスケットの会</p>
+  </footer>
+
+  <!-- ===== チャットボット ===== -->
+  <button class="chatbot-launcher" aria-label="チャットサポートを開く">
+    💬
+    <span class="badge">1</span>
+  </button>
+  <div class="chatbot-window">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar">🏀</div>
+      <div>
+        <div class="chatbot-info-name">サポートBot</div>
+        <div class="chatbot-info-status">オンライン</div>
+      </div>
+      <button class="chatbot-close" aria-label="閉じる">✕</button>
+    </div>
+    <div class="chatbot-messages"></div>
+    <div class="chatbot-quick"></div>
+    <div class="chatbot-input-row">
+      <input class="chatbot-input" type="text" placeholder="ご質問はこちらへ...">
+      <button class="chatbot-send" aria-label="送信">➤</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('global-nav').classList.toggle('open');
+      document.querySelector('.nav-toggle').classList.toggle('active');
+    }
+  </script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

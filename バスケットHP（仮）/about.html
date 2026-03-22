@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会社概要 ｜ 一般社団法人 目標達成コーチ協会【東京・全国オンライン対応】</title>
+  <meta name="description" content="一般社団法人 目標達成コーチ協会の会社概要・代表者プロフィール・ミッション。10度の全国日本一を達成したプロコーチによるバスケットボール指導法人。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+  <style>
+    /* ===========================
+       協会紹介ページ専用スタイル
+    =========================== */
+
+    /* ---- ミッション・ビジョン ---- */
+    .mission-section {
+      padding: 5rem 2rem;
+      background: #fff;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .mission-card {
+      background: var(--gray);
+      border-radius: 6px;
+      padding: 2rem;
+      position: relative;
+      border-top: 4px solid var(--orange);
+    }
+
+    .mission-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(232,92,0,0.15);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .mission-label {
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .mission-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+
+    .mission-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    /* ---- 代表者詳細 ---- */
+    .profile-detail-section {
+      background: var(--navy);
+      padding: 5rem 2rem;
+    }
+
+    .profile-detail-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .profile-detail-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .profile-photo {
+      width: 200px;
+      height: 240px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--orange), var(--orange2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(232,92,0,0.3);
+    }
+
+    .profile-meta { flex: 1; min-width: 240px; }
+
+    .profile-meta .section-tag { margin-bottom: 0.8rem; }
+
+    .profile-meta-name {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.02em;
+    }
+
+    .profile-meta-role {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    /* 実績タグ */
+    .achievement-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .achievement-tag {
+      background: rgba(232,92,0,0.2);
+      border: 1px solid rgba(232,92,0,0.5);
+      color: var(--orange2);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 3px;
+    }
+
+    /* 経歴テキスト */
+    .profile-bio {
+      background: rgba(255,255,255,0.05);
+      border-radius: 6px;
+      padding: 2rem;
+      border-left: 4px solid var(--orange);
+    }
+
+    .profile-bio p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 2;
+      font-weight: 300;
+    }
+
+    /* ---- 実績タイムライン ---- */
+    .achievements-section {
+      padding: 5rem 2rem;
+      background: var(--gray);
+    }
+
+    .timeline {
+      max-width: 700px;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    /* 縦ライン */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--orange), var(--orange2));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 2rem 1.5rem;
+    }
+
+    /* ドット */
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -0.45rem;
+      top: 0.3rem;
+      width: 12px;
+      height: 12px;
+      background: var(--orange);
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 3px rgba(232,92,0,0.3);
+    }
+
+    .timeline-year {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ---- 協会概要テーブル ---- */
+    .overview-section {
+      padding: 5rem 2rem;
+      background: #fff;
+    }
+
+    .overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .overview-table th,
+    .overview-table td {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid #eaecf0;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .overview-table th {
+      width: 160px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      background: var(--gray);
+    }
+
+    .overview-table td { color: var(--charcoal); }
+
+    .overview-table tr:last-child th,
+    .overview-table tr:last-child td { border-bottom: none; }
+
+    /* ---- レスポンシブ ---- */
+    @media (max-width: 768px) {
+      .profile-detail-header { gap: 2rem; }
+      .profile-photo { width: 140px; height: 170px; font-size: 3.5rem; margin: 0 auto; }
+      .profile-meta { text-align: center; }
+      .achievement-tags { justify-content: center; }
+      .overview-table th { width: 110px; font-size: 0.8rem; }
+      .overview-table td { font-size: 0.82rem; }
+    }
+
+    @media (max-width: 480px) {
+      .overview-table th,
+      .overview-table td { padding: 0.75rem 0.8rem; }
+      .timeline { padding-left: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon">🏀</div>
+        <div class="logo-text">
+          <small>一般社団法人</small>
+          <strong>目標達成コーチ協会</strong>
+        </div>
+      </a>
+      <button class="nav-toggle" aria-label="メニューを開く" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="global-nav">
+        <ul class="nav-list">
+          <li><a href="service.html">サービス</a></li>
+          <li><a href="price.html">料金プラン</a></li>
+          <li><a href="about.html" style="color:var(--orange2); border-bottom-color:var(--orange2);">会社概要</a></li>
+          <li><a href="contact.html" class="btn-nav-contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== ページヒーロー ===== -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-tag">About</div>
+      <h1 class="page-hero-title">協会紹介</h1>
+    </div>
+  </section>
+
+  <!-- ===== ミッション・ビジョン ===== -->
+  <section class="mission-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">Mission &amp; Vision</span>
+        <h2 class="section-title">私たちの使命とビジョン</h2>
+      </div>
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="mission-num">01</div>
+          <div class="mission-label">Mission</div>
+          <div class="mission-title">考える力を育てる</div>
+          <p class="mission-text">
+            バスケットボールを通じて、指示待ちではなく自ら考え判断できる選手・人間を育てます。コート上での経験が人生全体の目標達成力につながると信じています。
+          </p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-num">02</div>
+          <div class="mission-label">Vision</div>
+          <div class="mission-title">日本中に"考えるバスケット"を</div>
+          <p class="mission-text">
+            10度の日本一で培った指導メソッドを全国に広め、バスケットボールの質と選手の可能性を引き上げることを目指します。
+          </p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-num">03</div>
+          <div class="mission-label">Value</div>
+          <div class="mission-title">結果にコミットする指導</div>
+          <p class="mission-text">
+            選手一人ひとりの目標を明確にし、そこから逆算した実践的な指導を行います。努力の方向性を正しく定めることで、確実に成長を実感できます。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 代表者プロフィール詳細 ===== -->
+  <section class="profile-detail-section">
+    <div class="profile-detail-inner">
+      <div class="section-header">
+        <span class="section-tag">Representative</span>
+        <h2 class="section-title" style="color:#fff;">代表者プロフィール</h2>
+      </div>
+      <div class="profile-detail-header">
+        <div class="profile-photo">👤</div>
+        <div class="profile-meta">
+          <div class="profile-meta-name">中川 直之</div>
+          <div class="profile-meta-role">
+            一般社団法人 目標達成コーチ協会 代表理事<br>
+            株式会社 考えるバスケットの会 代表取締役
+          </div>
+          <div class="achievement-tags">
+            <span class="achievement-tag">全国日本一 10回</span>
+            <span class="achievement-tag">指導歴 20年+</span>
+            <span class="achievement-tag">バスケットボール教材開発</span>
+            <span class="achievement-tag">オンライン塾 運営</span>
+          </div>
+        </div>
+      </div>
+      <div class="profile-bio">
+        <p>
+          長年にわたるバスケットボール指導の中で、全国大会日本一を10度達成。
+          単なるスキル指導にとどまらず、「なぜそうするのか」を選手自身が考え、
+          答えを見つける指導スタイルを確立しました。<br><br>
+          現在は株式会社考えるバスケットの会を通じた教材・オンライン塾事業のほか、
+          一般社団法人目標達成コーチ協会にて活動配信・普及活動に取り組んでいます。
+          バスケットボールで培った「目標達成力」を、より多くの人に届けることが使命です。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 主な実績 ===== -->
+  <section class="achievements-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">Achievements</span>
+        <h2 class="section-title">主な実績</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">実績 01</div>
+          <div class="timeline-title">全国大会 日本一 10回達成</div>
+          <p class="timeline-text">長年にわたる指導の中で、全国大会にて日本一を10度達成。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">実績 02</div>
+          <div class="timeline-title">バスケットボール教材の開発・販売</div>
+          <p class="timeline-text">実戦で使えるスキルを体系化したオリジナル教材を開発・全国販売。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">実績 03</div>
+          <div class="timeline-title">オンライン塾「考えるバスケット塾」開講</div>
+          <p class="timeline-text">全国の選手・保護者向けにオンライン指導を展開。受講者500名超。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">実績 04</div>
+          <div class="timeline-title">一般社団法人 目標達成コーチ協会 設立</div>
+          <p class="timeline-text">バスケット活動の配信・普及を目的とした法人を設立。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 協会概要 ===== -->
+  <section class="overview-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">Overview</span>
+        <h2 class="section-title">協会概要</h2>
+      </div>
+      <table class="overview-table">
+        <tr>
+          <th>法人名</th>
+          <td>一般社団法人 目標達成コーチ協会</td>
+        </tr>
+        <tr>
+          <th>代表理事</th>
+          <td>中川 直之</td>
+        </tr>
+        <tr>
+          <th>設立</th>
+          <td>2026年</td>
+        </tr>
+        <tr>
+          <th>事業内容</th>
+          <td>バスケットボール活動の配信・普及、指導メソッドの提供</td>
+        </tr>
+        <tr>
+          <th>関連会社</th>
+          <td>株式会社 考えるバスケットの会</td>
+        </tr>
+        <tr>
+          <th>所在地</th>
+          <td>東京都</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== フッター ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <small>一般社団法人</small>
+        <strong>目標達成コーチ協会</strong>
+        <p>株式会社 考えるバスケットの会</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="service.html">サービス</a></li>
+        <li><a href="price.html">料金プラン</a></li>
+        <li><a href="about.html">会社概要</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© 2026 一般社団法人 目標達成コーチ協会 ／ 株式会社 考えるバスケットの会</p>
+  </footer>
+
+  <!-- ===== チャットボット ===== -->
+  <button class="chatbot-launcher" aria-label="チャットサポートを開く">
+    💬
+    <span class="badge">1</span>
+  </button>
+  <div class="chatbot-window">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar">🏀</div>
+      <div>
+        <div class="chatbot-info-name">サポートBot</div>
+        <div class="chatbot-info-status">オンライン</div>
+      </div>
+      <button class="chatbot-close" aria-label="閉じる">✕</button>
+    </div>
+    <div class="chatbot-messages"></div>
+    <div class="chatbot-quick"></div>
+    <div class="chatbot-input-row">
+      <input class="chatbot-input" type="text" placeholder="ご質問はこちらへ...">
+      <button class="chatbot-send" aria-label="送信">➤</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('global-nav').classList.toggle('open');
+      document.querySelector('.nav-toggle').classList.toggle('active');
+    }
+  </script>
+  <script src="js/chatbot.js"></script>
+
+</body>
+</html>

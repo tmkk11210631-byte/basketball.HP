@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO：地域名・ドメインを実際の情報に置き換えてください -->
+  <title>一般社団法人 目標達成コーチ協会｜東京発・全国オンライン対応のバスケ塾・教材販売</title>
+  <meta name="description" content="10度の全国日本一を達成したプロコーチによるバスケットボールオンライン塾・教材販売。東京発・全国どこからでも受講可能。初心者〜中上級者まで対応。無料体験レッスン実施中。">
+  <meta name="keywords" content="バスケットボール,オンライン塾,教材,コーチング,東京,目標達成,考えるバスケット">
+  <meta property="og:title" content="一般社団法人 目標達成コーチ協会">
+  <meta property="og:description" content="10度の全国日本一コーチによるバスケ塾・教材販売。無料体験実施中。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+  <style>
+    /* ===========================
+       トップページ専用スタイル
+    =========================== */
+
+    /* ---- ヒーローセクション ---- */
+    .hero {
+      background: linear-gradient(160deg, var(--navy) 55%, #002050 100%);
+      padding: 7rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* 右側のオレンジ光彩 */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(160deg, rgba(232,92,0,0.15) 0%, transparent 70%);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    /* 左側のオレンジ縦ライン */
+    .hero::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: linear-gradient(to bottom, var(--orange), var(--orange2));
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 協会名の小見出し */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--orange2);
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    /* メインキャッチコピー */
+    .hero-title {
+      font-size: clamp(1.7rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 1.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--orange2);
+      position: relative;
+    }
+
+    .hero-title em::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 3px;
+      background: var(--orange);
+    }
+
+    /* サブテキスト */
+    .hero-sub {
+      color: rgba(255,255,255,0.65);
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      margin-bottom: 2.8rem;
+      max-width: 520px;
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ---- 実績バー ---- */
+    .stats-bar {
+      background: var(--charcoal);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      padding: 1.6rem 1rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-item:hover { background: rgba(232,92,0,0.1); }
+
+    .stat-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--orange2);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-num span { font-size: 1.1rem; }
+
+    .stat-label {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    /* ---- 活動コンテンツカード ---- */
+    .activity-section {
+      background: var(--gray);
+      padding: 5rem 2rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* カード上部オレンジライン */
+    .card::before {
+      content: '';
+      display: block;
+      height: 4px;
+      background: linear-gradient(to right, var(--orange), var(--orange2));
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,26,64,0.14);
+    }
+
+    .card-img {
+      height: 160px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+    }
+
+    .card-body { padding: 1.5rem; flex: 1; }
+
+    .card-tag {
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+      line-height: 1.4;
+    }
+
+    .card-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-decoration: none;
+      margin-top: 1rem;
+      letter-spacing: 0.05em;
+      transition: gap 0.2s;
+    }
+
+    .card-link:hover { gap: 0.6rem; }
+
+    /* ---- 代表者プロフィール ---- */
+    .profile-section {
+      background: var(--navy);
+      padding: 5rem 2rem;
+    }
+
+    .profile-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--orange), var(--orange2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(232,92,0,0.3);
+    }
+
+    .profile-content { flex: 1; min-width: 240px; }
+
+    .profile-tag {
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: var(--orange2);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-name {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.02em;
+    }
+
+    .profile-name span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.45);
+      margin-left: 0.5rem;
+    }
+
+    .profile-role {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .profile-text {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    /* ---- お知らせ ---- */
+    .news-section {
+      padding: 5rem 2rem;
+      background: #fff;
+    }
+
+    .news-list { list-style: none; }
+
+    .news-item {
+      display: flex;
+      align-items: baseline;
+      gap: 1.2rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid #eaecf0;
+      flex-wrap: wrap;
+      transition: background 0.2s;
+    }
+
+    .news-item:hover { background: var(--gray); padding-left: 0.5rem; }
+
+    .news-date {
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    .news-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      background: var(--orange);
+      color: #fff;
+      padding: 0.15rem 0.6rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .news-title {
+      font-size: 0.88rem;
+      color: var(--charcoal);
+      text-decoration: none;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .news-title:hover { color: var(--orange); }
+
+    /* ---- CTA（問い合わせ誘導）---- */
+    .cta-section {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange2) 100%);
+      padding: 4.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '🏀';
+      position: absolute;
+      font-size: 18rem;
+      opacity: 0.06;
+      right: -3rem;
+      bottom: -3rem;
+      line-height: 1;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 0.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section .cta-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--orange);
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .btn-white-outline {
+      border: 2px solid rgba(255,255,255,0.7);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-white-outline:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* ---- SNSバー ---- */
+    .sns-bar {
+      background: var(--charcoal);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .sns-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .sns-link:hover {
+      color: #fff;
+      border-color: var(--orange);
+      background: rgba(232,92,0,0.1);
+    }
+
+    /* ---- レスポンシブ ---- */
+    @media (max-width: 768px) {
+      .hero { padding: 5rem 1.5rem 4rem; min-height: auto; }
+      .profile-inner { gap: 2rem; }
+      .profile-avatar { width: 120px; height: 120px; font-size: 3rem; margin: 0 auto; }
+      .profile-content { text-align: center; }
+      .news-item { gap: 0.6rem; }
+    }
+
+    @media (max-width: 480px) {
+      .stat-item { min-width: 120px; padding: 1.2rem 0.5rem; }
+      .stat-num { font-size: 2rem; }
+      .hero-title { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon">🏀</div>
+        <div class="logo-text">
+          <small>一般社団法人</small>
+          <strong>目標達成コーチ協会</strong>
+        </div>
+      </a>
+      <!-- ハンバーガーボタン（スマホ用）-->
+      <button class="nav-toggle" aria-label="メニューを開く" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="global-nav">
+        <ul class="nav-list">
+          <li><a href="service.html">サービス</a></li>
+          <li><a href="price.html">料金プラン</a></li>
+          <li><a href="about.html">会社概要</a></li>
+          <li><a href="contact.html" class="btn-nav-contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== ヒーロー ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">一般社団法人 目標達成コーチ協会</div>
+      <h1 class="hero-title">
+        10度の日本一を達成する中で培った、<br>
+        <em>"考えるバスケット"</em>
+      </h1>
+      <p class="hero-sub">
+        バスケットボールを通じて、子どもたちの<br>
+        「考える力」と「目標達成力」を育てます。
+      </p>
+      <div class="hero-btns">
+        <a href="activity.html" class="btn-orange">活動を見る</a>
+        <a href="contact.html" class="btn-outline">お問い合わせ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 実績バー ===== -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">10<span>回</span></div>
+      <div class="stat-label">全国日本一達成</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">20<span>年+</span></div>
+      <div class="stat-label">指導実績</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500<span>名+</span></div>
+      <div class="stat-label">受講者数</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100<span>本+</span></div>
+      <div class="stat-label">配信動画数</div>
+    </div>
+  </div>
+
+  <!-- ===== 活動コンテンツ ===== -->
+  <section class="activity-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">Activity</span>
+        <h2 class="section-title">活動・配信コンテンツ</h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-img">🎥</div>
+          <div class="card-body">
+            <div class="card-tag">動画配信</div>
+            <div class="card-title">スキルアップ動画レッスン</div>
+            <p class="card-text">シュート・ドリブル・ディフェンスなど実践的な技術を動画で解説。現役コーチが直接指導します。</p>
+            <a href="activity.html" class="card-link">詳しく見る →</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img">📖</div>
+          <div class="card-body">
+            <div class="card-tag">オンライン塾</div>
+            <div class="card-title">考えるバスケット塾</div>
+            <p class="card-text">戦術・思考力を磨くオンライン指導。保護者の方も一緒に参加して学べるプログラムです。</p>
+            <a href="activity.html" class="card-link">詳しく見る →</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img">🏆</div>
+          <div class="card-body">
+            <div class="card-tag">実績・メソッド</div>
+            <div class="card-title">日本一への道のり</div>
+            <p class="card-text">10度の日本一を達成した独自の指導メソッド。考える力が選手の可能性を大きく広げます。</p>
+            <a href="about.html" class="card-link">詳しく見る →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 代表者プロフィール ===== -->
+  <section class="profile-section">
+    <div class="profile-inner">
+      <div class="profile-avatar">👤</div>
+      <div class="profile-content">
+        <div class="profile-tag">Representative</div>
+        <div class="profile-name">中川 直之<span>代表理事</span></div>
+        <div class="profile-role">
+          株式会社 考えるバスケットの会 代表取締役<br>
+          一般社団法人 目標達成コーチ協会 代表理事
+        </div>
+        <p class="profile-text">
+          10度の全国日本一を達成した実績を持つバスケットボール指導者。<br>
+          「考えるバスケット」をテーマに、技術だけでなく思考力・目標達成力を育む<br>
+          独自の指導メソッドを全国に広めるべく活動中。
+        </p>
+        <a href="about.html" class="btn-orange" style="margin-top:1.5rem; display:inline-block; font-size:0.85rem; padding:0.75rem 1.6rem;">
+          プロフィール詳細を見る
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== お知らせ ===== -->
+  <section class="news-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">News</span>
+        <h2 class="section-title">お知らせ</h2>
+      </div>
+      <!-- ★ お知らせは data/news-data.js を編集して更新できます -->
+      <ul class="news-list" id="news-list"></ul>
+      <div style="text-align:right; margin-top:1.5rem;">
+        <a href="contact.html" class="card-link">お問い合わせはこちら →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <h2>まずはお気軽にご相談ください</h2>
+    <p>サービス内容・料金・お申し込みについて、どんなことでもお問い合わせいただけます。</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn-white">お問い合わせフォーム</a>
+      <a href="#" class="btn-white-outline">LINE で相談する</a>
+    </div>
+  </section>
+
+  <!-- ===== SNSバー ===== -->
+  <div class="sns-bar">
+    <a href="#" class="sns-link">▶ YouTube</a>
+    <a href="#" class="sns-link">✉ LINE 公式</a>
+    <a href="#" class="sns-link">f Facebook</a>
+    <a href="#" class="sns-link">𝕏 Twitter / X</a>
+  </div>
+
+  <!-- ===== フッター ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <small>一般社団法人</small>
+        <strong>目標達成コーチ協会</strong>
+        <p>株式会社 考えるバスケットの会</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="service.html">サービス</a></li>
+        <li><a href="price.html">料金プラン</a></li>
+        <li><a href="about.html">会社概要</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© 2026 一般社団法人 目標達成コーチ協会 ／ 株式会社 考えるバスケットの会</p>
+  </footer>
+
+  <!-- ===== チャットボット ===== -->
+  <button class="chatbot-launcher" aria-label="チャットサポートを開く">
+    💬
+    <span class="badge">1</span>
+  </button>
+  <div class="chatbot-window">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar">🏀</div>
+      <div>
+        <div class="chatbot-info-name">サポートBot</div>
+        <div class="chatbot-info-status">オンライン</div>
+      </div>
+      <button class="chatbot-close" aria-label="閉じる">✕</button>
+    </div>
+    <div class="chatbot-messages"></div>
+    <div class="chatbot-quick"></div>
+    <div class="chatbot-input-row">
+      <input class="chatbot-input" type="text" placeholder="ご質問はこちらへ...">
+      <button class="chatbot-send" aria-label="送信">➤</button>
+    </div>
+  </div>
+
+  <script>
+    /* ハンバーガーメニューの開閉 */
+    function toggleNav() {
+      const nav = document.getElementById('global-nav');
+      const btn = document.querySelector('.nav-toggle');
+      nav.classList.toggle('open');
+      btn.classList.toggle('active');
+    }
+
+    /* ★ お知らせを data/news-data.js から動的に表示 */
+    function renderNews() {
+      const list = document.getElementById('news-list');
+      if (!list || typeof NEWS_DATA === 'undefined') return;
+      const labelColors = { event:'#E85C00', info:'#2563eb', stream:'#16a34a', news:'#7c3aed' };
+      list.innerHTML = NEWS_DATA.slice(0, 5).map(item => `
+        <li class="news-item">
+          <span class="news-date">${item.date.replace(/-/g,'.')}</span>
+          <span class="news-badge" style="background:${labelColors[item.type]||'#666'}">${item.label}</span>
+          <span class="news-title">${item.title}</span>
+        </li>
+      `).join('');
+    }
+  </script>
+  <script src="data/news-data.js"></script>
+  <script>renderNews();</script>
+  <script src="js/chatbot.js"></script>
+
+</body>
+</html>
